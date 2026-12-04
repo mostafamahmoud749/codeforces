@@ -3,23 +3,25 @@
 using namespace std;
 
 struct SegTree {
-    static constexpr ll NEUTRAL = 1e18; // 0 for sum, LLONG_MAX for min, LLONG_MIN for max
+    static constexpr int NEUTRAL = 1e9; // 0 for sum, LLONG_MAX for min, LLONG_MIN for max
     int n;
-    vector<ll> tree;
+    vector<pair<int,int>> tree;
 
-    ll merge(ll a, ll b) {
-        return min(a , b); // Change operation here
+    pair<int,int> merge(pair<int,int> a, pair<int,int> b) {
+      if (a.first<b.first) return a;
+      if (b.first<a.first) return b;
+      return {a.first,a.second+b.second}; // Change operation here
     }
 
-    SegTree(int n) : n(n), tree(4 * n, NEUTRAL) {}
+    SegTree(int n) : n(n), tree(4 * n, {NEUTRAL,1}) {}
 
-    SegTree(const vector<ll>& a) : n((int)a.size()), tree(4 * n, NEUTRAL) {
+    SegTree(const vector<ll>& a) : n((int)a.size()), tree(4 * n, {NEUTRAL,1}) {
         if (n > 0) build(a, 1, 0, n - 1);
     }
 
     void build(const vector<ll>& a, int node, int l, int r) {
         if (l == r) {
-            tree[node] = a[l];
+            tree[node] = {a[l],1};
             return;
         }
         int mid = (l + r) / 2;
@@ -30,7 +32,7 @@ struct SegTree {
 
     void update(int node, int l, int r, int idx, ll val) {
         if (l == r) {
-            tree[node] = val;
+            tree[node] = {val,1};
             return;
         }
         int mid = (l + r) / 2;
@@ -41,18 +43,18 @@ struct SegTree {
         tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
     }
 
-    ll query(int node, int l, int r, int ql, int qr) {
-        if (qr < l || r < ql) return NEUTRAL;       // Completely outside
+    pair<int,int> query(int node, int l, int r, int ql, int qr) {
+        if (qr < l || r < ql) return {NEUTRAL,0};       // Completely outside
         if (ql <= l && r <= qr) return tree[node];  // Completely inside
         int mid = (l + r) / 2;
-        ll left_res = query(2 * node, l, mid, ql, qr);
-        ll right_res = query(2 * node + 1, mid + 1, r, ql, qr);
+        pair<int,int> left_res = query(2 * node, l, mid, ql, qr);
+        pair<int,int> right_res = query(2 * node + 1, mid + 1, r, ql, qr);
         return merge(left_res, right_res);
     }
 
     // Wrappers (0-indexed, inclusive [ql, qr])
     void update(int idx, ll val) { update(1, 0, n - 1, idx, val); }
-    ll query(int ql, int qr) { return query(1, 0, n - 1, ql, qr); }
+    pair<int,int> query(int ql, int qr) { return query(1, 0, n - 1, ql, qr); }
 };
 
 int main() {
@@ -79,9 +81,9 @@ int main() {
           int l,r;
           cin>>l>>r;
 
-          int res = st.query(l,r-1);
+          pair<int,int> res = st.query(l,r-1);
 
-          cout<<res<<"\n";
+          cout<<res.first<<' '<<res.second<<"\n";
         }
     }
     return 0;
