@@ -8,8 +8,8 @@ struct SegTree {
     vector<pair<int,int>> tree;
 
     pair<int,int> merge(pair<int,int> a, pair<int,int> b) {
-      if (a.first<b.first) return a;
-      if (b.first<a.first) return b;
+    if (a.first<b.first) return a;
+    if (b.first<a.first) return b;
       return {a.first,a.second+b.second}; // Change operation here
     }
 
