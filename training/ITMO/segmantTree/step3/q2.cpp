@@ -19,7 +19,7 @@ struct SegTree {
 
     void build(const vector<ll>& a, int node, int l, int r) {
         if (l == r) {
-            tree[node] = 0;
+            tree[node] = 1;
             return;
         }
         int mid = (l + r) / 2;
@@ -41,18 +41,19 @@ struct SegTree {
         tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
     }
 
-    ll query(int node, int l, int r, int ql, int qr) {
-        if (qr < l || r < ql) return NEUTRAL;       // Completely outside
-        if (ql <= l && r <= qr) return tree[node];  // Completely inside
+    ll query(int node, int l, int r, int v) {
+        if (l == r) return l; 
         int mid = (l + r) / 2;
-        ll left_res = query(2 * node, l, mid, ql, qr);
-        ll right_res = query(2 * node + 1, mid + 1, r, ql, qr);
-        return merge(left_res, right_res);
+        if (v < tree[2 * node + 1]) {
+          return query(2 * node + 1,mid + 1, r, v); 
+        }else {
+          return query(2 * node, l,mid , v - tree[2 * node + 1]); 
+        }
     }
 
     // Wrappers (0-indexed, inclusive [ql, qr])
     void update(int idx, ll val) { update(1, 0, n - 1, idx, val); }
-    ll query(int qr) { return query(1, 0, n - 1, 0, qr); }
+    ll query(int v) { return query(1, 0, n - 1, v); }
 };
 
 int main() {
@@ -65,10 +66,12 @@ int main() {
     for (int i = 0; i < n; i++) cin >> a[i];
 
     SegTree st(a);
-
-    for (int i=n-1 ; i >= 0 ; i++) {
-      st.update(a[i] - 1, 0);
-      cout << st.query(a[i]) <<' ';
+    vector<int> ans(n);
+    for (int i=n-1 ; i >= 0 ; i--) {
+      int p = st.query(a[i]);
+      ans[i] = p + 1;
+      st.update(p, 0);
     }
+    for (int i=0; i<n ; i++) cout<<ans[i]<<' ';
     return 0;
 }
