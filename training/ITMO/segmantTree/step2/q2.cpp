@@ -28,31 +28,32 @@ struct SegTree {
         tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
     }
 
-    void update(int node, int l, int r, int idx, ll val) {
+    void update(int node, int l, int r, int idx) {
         if (l == r) {
-            tree[node] = val;
+            tree[node] = 1 - tree[node];
             return;
         }
         int mid = (l + r) / 2;
         if (idx <= mid)
-            update(2 * node, l, mid, idx, val);
+            update(2 * node, l, mid, idx);
         else
-            update(2 * node + 1, mid + 1, r, idx, val);
+            update(2 * node + 1, mid + 1, r, idx);
         tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
     }
 
-    ll query(int node, int l, int r, int ql, int qr) {
-        if (qr < l || r < ql) return NEUTRAL;       // Completely outside
-        if (ql <= l && r <= qr) return tree[node];  // Completely inside
+    ll query(int node,int k, int l, int r) {
+        if (l == r) return l;
         int mid = (l + r) / 2;
-        ll left_res = query(2 * node, l, mid, ql, qr);
-        ll right_res = query(2 * node + 1, mid + 1, r, ql, qr);
-        return merge(left_res, right_res);
+        if (tree[2 * node] <= k) {
+            return query(2 * node + 1, k - tree[2 * node], mid + 1, r);
+        } else {
+            return query(2 * node, k , l, mid);
+        }
     }
 
     // Wrappers (0-indexed, inclusive [ql, qr])
-    void update(int idx, ll val) { update(1, 0, n - 1, idx, val); }
-    ll query(int ql, int qr) { return query(1, 0, n - 1, ql, qr); }
+    void update(int idx) { update(1, 0, n - 1, idx); }
+    ll query(int k) { return query(1, k ,0, n - 1); }
 };
 
 int main() {
@@ -70,13 +71,13 @@ int main() {
         int type;
         cin >> type;
         if (type == 1) {
-            int idx; ll val;
-            cin >> idx >> val;      // if 1-indexed input, use idx - 1
-            st.update(idx, val);
+            int idx;
+            cin >> idx;      // if 1-indexed input, use idx - 1
+            st.update(idx);
         } else {
-            int l, r;
-            cin >> l >> r;          // if 1-indexed input, use l - 1, r - 1
-            cout << st.query(l, r) << '\n';
+            int k;
+            cin >> k;          // if 1-indexed input, use l - 1, r - 1
+            cout << st.query(k) << '\n';
         }
     }
     return 0;
