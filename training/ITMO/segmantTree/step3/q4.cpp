@@ -71,13 +71,32 @@ int main() {
 
     for (int i=0 ; i < (2*n) ; i++) {
 
-      if (fir[a[i]] != -1) {
+      if (fir[a[i]] == -1) {
 
-        res[a[i]-1] = st.query(fir[a[i]],i);
-        st.update(fir[a[i]], 1);
+        fir[a[i]] = i;
+        st.update(fir[a[i]], 1);        
 
       }else {
+        st.update(fir[a[i]], 0);
+        res[a[i]-1] += st.query(fir[a[i]],i);
+      }
+    }
+
+    fill(fir.begin(), fir.end(), -1);
+    reverse(a.begin() , a.end());
+
+    for (int i=0 ; i < (2*n) ; i++) {
+
+      if (fir[a[i]] == -1) {
+
         fir[a[i]] = i;
+        st.update(fir[a[i]], 1);
+        
+        
+
+      }else {
+        st.update(fir[a[i]], 0);
+        res[a[i]-1] += st.query(fir[a[i]],i);
       }
     }
 
