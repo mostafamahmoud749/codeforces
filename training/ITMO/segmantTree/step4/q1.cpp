@@ -63,8 +63,8 @@ int main() {
     cin >> n;
     vector<ll> a(n);
     for (int i = 0; i < n; i++) {
-      cin >> a[i];
-      if (i%2 != 0) a[i] = -a[i];
+        cin >> a[i];
+        if (i%2 != 0) a[i] = -a[i];
     }
     cin >> q;
 
