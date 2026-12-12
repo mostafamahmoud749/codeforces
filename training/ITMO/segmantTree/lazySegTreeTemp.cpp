@@ -96,10 +96,8 @@ int main() {
 
     int n, q;
     cin >> n >> q;
-    vector<ll> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
 
-    LazySegTree st(a);
+    LazySegTree st(n);
 
     while (q--) {
         int type;
@@ -110,8 +108,8 @@ int main() {
             st.update(l, r - 1, val);
         } else {
             int l, r;
-            cin >> l >> r;       // Point query at i -> st.query(i, i)
-            cout << st.query(l, r - 1) << '\n';
+            cin >> l;       // Point query at i -> st.query(i, i)
+            cout << st.query(l, l) << '\n';
         }
     }
     return 0;
