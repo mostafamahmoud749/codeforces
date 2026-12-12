@@ -1,1 +1,0 @@
-{"name":"Local: lazySegTreeTemp","url":"/home/mostafa/Work/codeforces/training/ITMO/segmantTree/lazySegTreeTemp.cpp","tests":[{"id":1797106536676,"input":"5 5\n1 0 3 3\n2 1\n1 2 4 4\n2 3\n2 4\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/mostafa/Work/codeforces/training/ITMO/segmantTree/lazySegTreeTemp.cpp","group":"local","local":true}
