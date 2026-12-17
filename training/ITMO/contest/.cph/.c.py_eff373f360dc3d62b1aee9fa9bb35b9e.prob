@@ -1,0 +1,1 @@
+{"name":"Local: c","url":"/home/mostafa/Work/codeforces/training/ITMO/contest/c.py","tests":[{"id":1797529022647,"input":"3\n3\n1 100 100\n100 100 1\n3\n3 100 4\n100 2 100\n3\n100 2 100\n3 100 4\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/mostafa/Work/codeforces/training/ITMO/contest/c.py","group":"local","local":true}

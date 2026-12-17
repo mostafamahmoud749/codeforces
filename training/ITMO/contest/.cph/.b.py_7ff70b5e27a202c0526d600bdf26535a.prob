@@ -1,0 +1,1 @@
+{"name":"Local: b","url":"/home/mostafa/Work/codeforces/training/ITMO/contest/b.py","tests":[{"id":1797527557013,"input":"3\n3\n1 2 3\n2\n1 2\n1\n1\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/mostafa/Work/codeforces/training/ITMO/contest/b.py","group":"local","local":true}
