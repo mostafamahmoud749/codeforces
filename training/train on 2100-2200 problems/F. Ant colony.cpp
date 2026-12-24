@@ -63,16 +63,27 @@ int main() {
     int n,q;
     cin >> n;
     vector<ll> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+    unordered_map<int,vector<int>> res;
+    for (int i = 0; i < n; i++) {
+      cin >> a[i];
+      res[a[i]].push_back(i);
+    }
 
 
     SparseTable st(a);
     
+
+    for (int i=0;i<n;i++) {
+
+    }
+
     cin >> q;
     while (q--) {
-      int l,r;
+      int l,r,g;
       cin >> l >> r;
-      cout << st.query(l-1,r-1) << '\n';
+      g = st.query(l-1,r-1);
+
+      cout << (r-l+1)- (upper_bound(res[g].begin(),res[g].end(),r-1) - lower_bound(res[g].begin(),res[g].end(),l-1))  << '\n';
     }
 
     return 0;
