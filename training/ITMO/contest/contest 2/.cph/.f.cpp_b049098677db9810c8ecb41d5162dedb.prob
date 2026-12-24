@@ -1,0 +1,1 @@
+{"name":"Local: f","url":"/home/mostafa/Work/codeforces/training/ITMO/contest/contest 2/f.cpp","tests":[{"id":1798144676389,"input":"3\n9 3\nabcabcaba\nabc\n5 2\naacab\nba\n4 2\naaba\nbb\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/mostafa/Work/codeforces/training/ITMO/contest/contest 2/f.cpp","group":"local","local":true}
