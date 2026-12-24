@@ -10,9 +10,40 @@ for _ in range(II()):
   sa = a.copy()
   sa.sort()
 
-  c=0
+  odd={}
+  even={}
   for i in range(n):
-    if sa[i] != a[i]:
-      c+=1
+    if i%2==0:
+      if a[i] in even:
+        even[a[i]] +=1
+      else:
+        even[a[i]]=1
+    else:
+      if a[i] in odd:
+        odd[a[i]] +=1
+      else:
+        odd[a[i]]=1
 
-  print("YES") if c%2==0 else print("NO")
+
+  sodd={}
+  seven={}
+  for i in range(n):
+    if i%2==0:
+      if sa[i] in seven:
+        seven[sa[i]] +=1
+      else:
+        seven[sa[i]]=1
+    else:
+      if sa[i] in sodd:
+        sodd[sa[i]] +=1
+      else:
+        sodd[sa[i]]=1
+
+  print("YES") if odd==sodd and even==seven else print("NO")
+
+  # c=0
+  # for i in range(n):
+  #   if sa[i] != a[i]:
+  #     c+=1
+
+  # print("YES") if c%2==0 else print("NO")
