@@ -6,32 +6,20 @@ const int LOG = 30;
 const ll NEUTRAL = 0; 
 
 
-vector<vector<pair<int, ll>>> adj;
+vector<vector<int>> adj;
 vector<vector<int>> up;
 vector<int> depth;
+vector<int> diff;
 
-// Way 1: DFS (when input is weighted tree edges — builds up & cost on the fly)
-void dfs(int v, int p, ll w) {
+void dfs(int v, int p) {
     up[0][v] = p;
-    cost[0][v] = w;
     for (int k = 1; k < LOG; k++) {
         up[k][v] = up[k - 1][up[k - 1][v]];
-        cost[k][v] = merge(cost[k - 1][v], cost[k - 1][up[k - 1][v]]);
     }
-    for (auto [u, wt] : adj[v]) {
+    for (int u : adj[v]) {
         if (u != p) {
             depth[u] = depth[v] + 1;
-            dfs(u, v, wt);
-        }
-    }
-}
-
-// Way 2: Iterative (when up[0][i] & cost[0][i] are already known — works for ANY numbering)
-void build(int n) {
-    for (int k = 1; k < LOG; k++) {
-        for (int i = 1; i <= n; i++) {
-            up[k][i] = up[k - 1][up[k - 1][i]];
-            cost[k][i] = merge(cost[k - 1][i], cost[k - 1][up[k - 1][i]]);
+            dfs(u, v);
         }
     }
 }
@@ -46,63 +34,71 @@ int jump(int v, ll k) {
     return v;
 }
 
-// Query: merged edge weights on path between u and v (via LCA)
-ll getCost(int u, int v) {
+int lca(int u, int v) {
     if (depth[u] < depth[v]) swap(u, v);
-    ll ans = NEUTRAL;
-
-    int diff = depth[u] - depth[v];
-    for (int k = 0; k < LOG; k++) {
-        if ((diff >> k) & 1) {
-            ans = merge(ans, cost[k][u]);
-            u = up[k][u];
-        }
-    }
-    if (u == v) return ans;
+    u = jump(u, depth[u] - depth[v]);
+    if (u == v) return u;
 
     for (int k = LOG - 1; k >= 0; k--) {
         if (up[k][u] != up[k][v]) {
-            ans = merge(ans, cost[k][u]);
-            ans = merge(ans, cost[k][v]);
             u = up[k][u];
             v = up[k][v];
         }
     }
-    ans = merge(ans, cost[0][u]);
-    ans = merge(ans, cost[0][v]);
-    return ans;
+    return up[0][u];
+}
+
+void dfsSum(int v, int p) {
+    for (int u : adj[v]) {
+        if (u != p) {
+            dfsSum(u, v);
+            diff[v] += diff[u];
+        }
+    }
 }
 
 int main() {
     ios::sync_with_stdio(0);
     cin.tie(0);
 
-    int n, q;
-    cin >> n >> q;
+    int n, q, root;
+    cin >> n;
 
     up.assign(LOG, vector<int>(n + 1, 0));
-    cost.assign(LOG, vector<ll>(n + 1, NEUTRAL));
     depth.assign(n + 1, 0);
-
-    // --- Way 1: weighted tree edges + DFS ---
     adj.assign(n + 1, {});
-    for (int i = 0; i < n - 1; i++) {
-        int u, v;
-        ll w;
-        cin >> u >> v >> w;
-        adj[u].push_back({v, w});
-        adj[v].push_back({u, w});
-    }
-    dfs(1, 0, NEUTRAL);
+    vector<pair<int, int>> edges(n);
 
-    // --- Way 2: parent/next array ---
-    // for (int i = 1; i <= n; i++) cin >> up[0][i] >> cost[0][i];
-    // build(n);
+    for (int i=1; i<n ; i++) {
+      int v,u;
+      cin >>v>>u;
+      if (i==1) root = v;
+      edges[i] = {v,u};
+      adj[v].push_back(u);
+      adj[u].push_back(v);
+    }
+
+    dfs(root,0);
+    cin >> q;
+    diff.resize(n+1,0);
 
     while (q--) {
-        int u, v;
-        cin >> u >> v;
-        cout << getCost(u, v) << '\n';
+      int v,u,p;
+      cin >> v >> u;
+      diff[v]+=1;
+      diff[u]+=1;
+      p = lca(v,u);
+      diff[p]-=2;
+    }
+
+    dfsSum(root,0);
+
+    for (int i=1; i<n ; i++) {
+      if (depth[edges[i].first] > depth[edges[i].second]) {
+        cout << diff[edges[i].first] << ' ';
+      } else {
+        cout << diff[edges[i].second] << ' ';
+      }
     }
     return 0;
 }

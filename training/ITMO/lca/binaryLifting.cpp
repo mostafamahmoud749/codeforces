@@ -65,6 +65,21 @@ int jump(int v, ll k) {
     return v;
 }
 
+// Query: lowest common ancestor of u and v
+int lca(int u, int v) {
+    if (depth[u] < depth[v]) swap(u, v);
+    u = jump(u, depth[u] - depth[v]);
+    if (u == v) return u;
+
+    for (int k = LOG - 1; k >= 0; k--) {
+        if (up[k][u] != up[k][v]) {
+            u = up[k][u];
+            v = up[k][v];
+        }
+    }
+    return up[0][u];
+}
+
 // Query: merged edge weights on path between u and v (via LCA)
 ll getCost(int u, int v) {
     if (depth[u] < depth[v]) swap(u, v);
