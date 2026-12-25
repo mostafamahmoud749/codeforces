@@ -9,12 +9,27 @@ ll merge(ll a, ll b) {
     return a + b; // Change operation here (min, max, gcd, ^, etc.)
 }
 
-vector<vector<pair<int, ll>>> adj;
+vector<vector<int>> adj;            // for unweighted tree
+vector<vector<pair<int, ll>>> wadj; // for weighted tree
 vector<vector<int>> up;    // up[k][v]   = 2^k-th ancestor of v (0 if none)
 vector<vector<ll>> cost;   // cost[k][v] = merged edge weights from v up to up[k][v]
 vector<int> depth;
 
-// Way 1: DFS (when input is weighted tree edges — builds up & cost on the fly)
+// Way 1a: Unweighted DFS (when input is tree edges — builds up & depth)
+void dfs(int v, int p) {
+    up[0][v] = p;
+    for (int k = 1; k < LOG; k++) {
+        up[k][v] = up[k - 1][up[k - 1][v]];
+    }
+    for (int u : adj[v]) {
+        if (u != p) {
+            depth[u] = depth[v] + 1;
+            dfs(u, v);
+        }
+    }
+}
+
+// Way 1b: Weighted DFS (when input is weighted tree edges — builds up, cost & depth)
 void dfs(int v, int p, ll w) {
     up[0][v] = p;
     cost[0][v] = w;
@@ -22,7 +37,7 @@ void dfs(int v, int p, ll w) {
         up[k][v] = up[k - 1][up[k - 1][v]];
         cost[k][v] = merge(cost[k - 1][v], cost[k - 1][up[k - 1][v]]);
     }
-    for (auto [u, wt] : adj[v]) {
+    for (auto [u, wt] : wadj[v]) {
         if (u != p) {
             depth[u] = depth[v] + 1;
             dfs(u, v, wt);
@@ -88,14 +103,24 @@ int main() {
     cost.assign(LOG, vector<ll>(n + 1, NEUTRAL));
     depth.assign(n + 1, 0);
 
-    // --- Way 1: weighted tree edges + DFS ---
-    adj.assign(n + 1, {});
+    // --- Way 1a: unweighted tree edges + DFS ---
+    // adj.assign(n + 1, {});
+    // for (int i = 0; i < n - 1; i++) {
+    //     int u, v;
+    //     cin >> u >> v;
+    //     adj[u].push_back(v);
+    //     adj[v].push_back(u);
+    // }
+    // dfs(1, 0);
+
+    // --- Way 1b: weighted tree edges + DFS ---
+    wadj.assign(n + 1, {});
     for (int i = 0; i < n - 1; i++) {
         int u, v;
         ll w;
         cin >> u >> v >> w;
-        adj[u].push_back({v, w});
-        adj[v].push_back({u, w});
+        wadj[u].push_back({v, w});
+        wadj[v].push_back({u, w});
     }
     dfs(1, 0, NEUTRAL);
 
