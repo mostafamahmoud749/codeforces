@@ -107,6 +107,10 @@ ll getCost(int u, int v) {
     return ans;
 }
 
+int dist(int u, int v) {
+    return depth[u] + depth[v] - 2 * depth[lca(u, v)];
+}
+
 int main() {
     ios::sync_with_stdio(0);
     cin.tie(0);
